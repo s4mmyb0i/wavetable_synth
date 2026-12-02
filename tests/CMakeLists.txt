@@ -31,6 +31,30 @@ target_include_directories(WavetableTests PRIVATE ${CMAKE_SOURCE_DIR}/Source)
 
 target_link_libraries(WavetableTests PRIVATE Catch2::Catch2WithMain)
 
+# Preset tests need JUCE (APVTS / File / XML); kept separate from DSP-only suite.
+add_executable(PresetTests
+    PresetTests.cpp
+    ${CMAKE_SOURCE_DIR}/Source/preset/PresetSerializer.cpp
+    ${CMAKE_SOURCE_DIR}/Source/preset/PresetManager.cpp
+    ${CMAKE_SOURCE_DIR}/Source/params/ParameterLayout.cpp)
+
+target_include_directories(PresetTests PRIVATE ${CMAKE_SOURCE_DIR}/Source)
+
+target_compile_definitions(PresetTests
+    PRIVATE
+        JUCE_WEB_BROWSER=0
+        JUCE_USE_CURL=0
+        JUCE_VST3_CAN_REPLACE_VST2=0
+        JucePlugin_Name="Wavetable Synth"
+        JucePlugin_Manufacturer="Sam")
+
+target_link_libraries(PresetTests
+    PRIVATE
+        Catch2::Catch2WithMain
+        juce::juce_audio_processors
+        juce::juce_recommended_config_flags)
+
 include(CTest)
 include(Catch)
 catch_discover_tests(WavetableTests)
+catch_discover_tests(PresetTests)

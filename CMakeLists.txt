@@ -48,6 +48,7 @@ target_sources(WavetableSynth
         Source/ui/SourceEnableLed.cpp
         Source/ui/CpuMeter.cpp
         Source/ui/OscWaveformDisplay.cpp
+        Source/ui/PresetBar.cpp
         Source/constants.h
         Source/dsp/Wavetable.cpp
         Source/dsp/WavetableMipBank.cpp
@@ -57,7 +58,9 @@ target_sources(WavetableSynth
         Source/synth/SynthSound.h
         Source/synth/SynthVoice.cpp
         Source/synth/WavetableSynthesizer.cpp
-        Source/params/ParameterLayout.cpp)
+        Source/params/ParameterLayout.cpp
+        Source/preset/PresetSerializer.cpp
+        Source/preset/PresetManager.cpp)
 
 target_include_directories(WavetableSynth
     PRIVATE

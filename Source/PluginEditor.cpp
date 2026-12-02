@@ -17,7 +17,8 @@ constexpr int kMorphWaveIndex = 4;
 
 WavetableSynthAudioProcessorEditor::WavetableSynthAudioProcessorEditor (
     WavetableSynthAudioProcessor& p)
-    : AudioProcessorEditor (&p), processorRef (p), cpuMeter_ (p),
+    : AudioProcessorEditor (&p), processorRef (p),
+      presetBar_ (p.getPresetManager()), cpuMeter_ (p),
       keyboard_ (p.getKeyboardState(), juce::MidiKeyboardComponent::horizontalKeyboard)
 {
     setLookAndFeel (&lookAndFeel_);
@@ -27,6 +28,7 @@ WavetableSynthAudioProcessorEditor::WavetableSynthAudioProcessorEditor (
     titleLabel_.setColour (juce::Label::textColourId, SynthLookAndFeel::textPrimary);
     titleLabel_.setJustificationType (juce::Justification::centredLeft);
     addAndMakeVisible (titleLabel_);
+    addAndMakeVisible (presetBar_);
     addAndMakeVisible (voiceModeSwitch_);
     addAndMakeVisible (cpuMeter_);
 
@@ -574,12 +576,17 @@ void WavetableSynthAudioProcessorEditor::resized()
     auto header = bounds.removeFromTop (kHeaderH);
     constexpr int kCpuW = 140;
     constexpr int kVoiceModeW = 200;
+    constexpr int kPresetW = 280;
+    constexpr int kTitleW = 180;
     cpuMeter_.setBounds (header.removeFromRight (kCpuW).reduced (0, 2));
     header.removeFromRight (8);
     voiceModeSwitch_.setBounds (header.removeFromRight (kVoiceModeW)
                                     .withSizeKeepingCentre (kVoiceModeW, kSwitchH));
     header.removeFromRight (10);
-    titleLabel_.setBounds (header);
+    titleLabel_.setBounds (header.removeFromLeft (kTitleW));
+    header.removeFromLeft (10);
+    presetBar_.setBounds (header.removeFromLeft (kPresetW)
+                              .withSizeKeepingCentre (kPresetW, kSwitchH));
 
     bounds.removeFromTop (8);
 

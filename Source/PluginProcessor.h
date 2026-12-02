@@ -3,6 +3,7 @@
 #include "dsp/Wavetable.h"
 #include "dsp/WavetableBank.h"
 #include "dsp/WavetableMipBank.h"
+#include "preset/PresetManager.h"
 #include "synth/WavetableSynthesizer.h"
 #include "juce_audio_basics/juce_audio_basics.h"
 
@@ -42,6 +43,7 @@ public:
     void setStateInformation (const void* data, int sizeInBytes) override;
 
     juce::AudioProcessorValueTreeState& getAPVTS() { return apvts_; }
+    PresetManager& getPresetManager() { return presetManager_; }
     juce::MidiKeyboardState& getKeyboardState() { return keyboardState_; }
 
     // 0..1 proportion of the audio callback budget used by processBlock.
@@ -63,6 +65,7 @@ private:
     WavetableBank morphBank_ = WavetableBank::makeBasicMorph();
 
     juce::AudioProcessorValueTreeState apvts_;
+    PresetManager presetManager_ {apvts_};
     WavetableSynthesizer synth_;
 
     juce::MidiKeyboardState keyboardState_;

@@ -5,6 +5,7 @@
 #include "synth/SynthVoice.h"
 #include "params/ParameterLayout.h"
 #include "params/ParamIDs.h"
+#include "preset/PresetSerializer.h"
 
 WavetableSynthAudioProcessor::WavetableSynthAudioProcessor()
     : AudioProcessor (
@@ -274,16 +275,14 @@ juce::AudioProcessorEditor* WavetableSynthAudioProcessor::createEditor()
 
 void WavetableSynthAudioProcessor::getStateInformation (juce::MemoryBlock& destData)
 {
-    if (auto xml = apvts_.copyState().createXml()) copyXmlToBinary (*xml, destData);
+    if (auto xml = PresetSerializer::toXml (apvts_))
+        copyXmlToBinary (*xml, destData);
 }
 
 void WavetableSynthAudioProcessor::setStateInformation (const void* data, int sizeInBytes)
 {
-    juce::ignoreUnused (data, sizeInBytes);
-
     if (auto xml = getXmlFromBinary (data, sizeInBytes))
-        if (xml->hasTagName (apvts_.state.getType()))
-            apvts_.replaceState (juce::ValueTree::fromXml (*xml));
+        PresetSerializer::fromXml (apvts_, *xml);
 }
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()

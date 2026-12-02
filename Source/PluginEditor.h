@@ -12,6 +12,7 @@
 #include "ui/NoiseTypeSwitch.h"
 #include "ui/SourceEnableLed.h"
 #include "ui/OscWaveformDisplay.h"
+#include "ui/PresetBar.h"
 #include "ui/SynthLookAndFeel.h"
 #include "ui/VoiceModeSwitch.h"
 #include "ui/WaveSelectKnob.h"
@@ -62,6 +63,7 @@ private:
     SynthLookAndFeel lookAndFeel_;
 
     juce::Label titleLabel_;
+    PresetBar presetBar_;
     VoiceModeSwitch voiceModeSwitch_;
     CpuMeter cpuMeter_;
 
